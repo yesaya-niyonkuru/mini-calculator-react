@@ -4,6 +4,16 @@ function App() {
   const [firstNumber, setFirstNumber] = useState(0);
   const [secondNumber, setSecondNumber] = useState(0);
   const [result, setResult] = useState(0);
+  const [operator, setOperator] = useState("");
+
+  function calculate(operator) {
+    if (operator === "add") {
+      setResult(firstNumber + secondNumber);
+    }
+    if (operator === "sub") {
+      setResult(firstNumber - secondNumber);
+    }
+  }
 
   return (
     <div>
@@ -24,12 +34,26 @@ function App() {
         placeholder="Second number"
       />
 
+      <label htmlFor="">
+        Operator:
+        <select
+          name=""
+          id=""
+          onChange={(e) => {
+            setOperator(e.target.value);
+          }}
+        >
+          <option value="add">Add</option>
+          <option value="sub">Sub</option>
+        </select>
+      </label>
+
       <button
         onClick={() => {
-          setResult(firstNumber + secondNumber);
+          calculate(operator);
         }}
       >
-        Add
+        Calculate
       </button>
 
       <p>Result: {result}</p>
